@@ -1,12 +1,12 @@
 💧 Kenyan Water Utilities Performance Analysis (WASREB Impact Report 18)
 
-An end-to-end data extraction, cleaning, and analytics pipeline benchmarking 94 regulated Water Service Providers (WSPs) across Kenya using data from the Water Services Regulatory Board (WASREB) Impact Report Issue No. 18 (FY 2024/25).
+An end-to-end data extraction, cleaning, machine learning, and analytics pipeline benchmarking 94 regulated Water Service Providers (WSPs) across Kenya using data from the Water Services Regulatory Board (WASREB) Impact Report Issue No. 18 (FY 2024/25).
 
 🎯 Project Objectives
 
 • Automate PDF Data Extraction: Parse multi-column and vertically rotated tables from official WASREB regulatory reports into structured, analysis-ready datasets.
 • Entity Resolution & Cleaning: Standardize utility names, decode custom PDF font encodings, categorize providers by size (Very Large, Large, Medium, Small, Private), and merge general operational data with the 9 ranked Key Performance Indicators (KPIs).
-• Sector Benchmarking & Modeling: Analyze drivers of Non-Revenue Water (NRW), Operation & Maintenance (O&M) cost coverage, water quality compliance, and service disparities across utility tiers.
+• Sector Benchmarking & Machine Learning: Segment utilities into operational peer tiers using K-Means clustering and model the primary drivers of Operation & Maintenance (O&M) cost coverage.
 
 🔍 Key Findings (Week 2 Exploratory Data Analysis)
 
@@ -24,7 +24,18 @@ An end-to-end data extraction, cleaning, and analytics pipeline benchmarking 94 
 3. What Actually Drives Financial Survival (O&M Cost Coverage)?
 
 • Correlation analysis reveals that Water Coverage (+0.67), Staff Productivity (-0.63 — fewer staff per 1,000 connections), Hours of Supply (+0.52), and Revenue Collection Efficiency (+0.45) are far stronger predictors of breaking even than NRW alone (-0.19).
-• Several Very Large and Large urban utilities still achieve 100%–140% O&M cost coverage despite high water losses (40%–75%), cushioned by dense commercial customer bases.
+
+🤖 Machine Learning & Clustering Insights (Week 3)
+
+
+4. Segmenting Kenya's 94 Utilities into 3 Performance Tiers (K-Means, k=3)
+
+• Using standardized KPIs and Principal Component Analysis (PCA), utilities naturally separate into Tier 1 (High-Performing Leaders), Tier 2 (Mid-Tier / Urban Transition), and Tier 3 (Vulnerable / Struggling).
+• Nairobi and Mombasa fall into Tier 2, sitting just outside Tier 1 due to high water losses (54%–61% NRW) and coverage gaps.
+
+5. Regression Drivers of O&M Cost Coverage
+
+• Multiple linear regression quantifies the standardized impact of operational levers on financial break-even: Water Coverage (+9.9), Hours of Supply (+4.9), and Collection Efficiency (+3.3) strongly boost O&M cost coverage, whereas high Staff-to-Connection ratios (-9.7) reduce financial sustainability.
 
 📂 Repository Structure
 
@@ -34,17 +45,17 @@ File	Description
 	Python ETL notebook extracting, cleaning, and merging Tables 3.2 and 3.4 from Impact Report 18.
 02_eda_analysis.ipynb
 	Exploratory Data Analysis notebook investigating KPI correlations, urban rankings, and financial sustainability.
-wasreb_18_table_3_2_general_data.csv
-	Cleaned general operational metrics (service area population, active connections, staffing) for all 94 utilities.
-wasreb_18_table_3_4_kpis.csv
-	Cleaned performance scores across all 9 WASREB KPIs, labeled by ownership and utility size tier.
+03_modeling_clustering.ipynb
+	Machine Learning notebook applying K-Means clustering (k=3), PCA projection, and linear regression.
 master_wasreb_18.csv
 	Unified 94-utility master dataset combining general metrics and KPI benchmarks.
+master_wasreb_18_clustered.csv
+	Enriched master dataset including K-Means cluster assignments and PCA coordinates.
 
 
 🛠️ Tools & Workflow
 
-• Language & Libraries: Python (pandas, pdfplumber, matplotlib, seaborn)
+• Language & Libraries: Python (pandas, pdfplumber, matplotlib, seaborn, scikit-learn)
 • Environment: VS Code, Jupyter Notebooks, Git/GitHub on Fedora Linux
 • Development Workflow: Built using AI-assisted pair programming for rapid PDF parsing diagnostics and pipeline verification.
 
@@ -52,5 +63,5 @@ master_wasreb_18.csv
 
 • [x] Week 1: PDF table extraction, data cleaning, entity resolution, and master CSV generation (master_wasreb_18.csv).
 • [x] Week 2: Exploratory Data Analysis (EDA) and visual storytelling on Non-Revenue Water and financial sustainability.
-• Week 3: Utility clustering and regression modeling to identify key drivers of O&M cost coverage.
+• [x] Week 3: Utility clustering and regression modeling to identify key drivers of O&M cost coverage.
 • Week 4: Interactive dashboard deployment.
