@@ -1,12 +1,14 @@
 💧 Kenyan Water Utilities Performance Analysis (WASREB Impact Report 18)
 
-An end-to-end data extraction, cleaning, machine learning, and analytics pipeline benchmarking 94 regulated Water Service Providers (WSPs) across Kenya using data from the Water Services Regulatory Board (WASREB) Impact Report Issue No. 18 (FY 2024/25).
+🚀 Live Interactive Dashboard & Nairobi NRW Simulator: Launch App
+An end-to-end data extraction, cleaning, machine learning, and interactive visualization pipeline benchmarking 94 regulated Water Service Providers (WSPs) across Kenya using data from the Water Services Regulatory Board (WASREB) Impact Report Issue No. 18 (FY 2024/25).
 
 🎯 Project Objectives
 
 • Automate PDF Data Extraction: Parse multi-column and vertically rotated tables from official WASREB regulatory reports into structured, analysis-ready datasets.
 • Entity Resolution & Cleaning: Standardize utility names, decode custom PDF font encodings, categorize providers by size (Very Large, Large, Medium, Small, Private), and merge general operational data with the 9 ranked Key Performance Indicators (KPIs).
 • Sector Benchmarking & Machine Learning: Segment utilities into operational peer tiers using K-Means clustering and model the primary drivers of Operation & Maintenance (O&M) cost coverage.
+• Civic Data Storytelling: Provide an interactive Nairobi Water Deficit & Non-Revenue Water (NRW) Simulator showing how reducing water losses can expand water access without new dam construction.
 
 🔍 Key Findings (Week 2 Exploratory Data Analysis)
 
@@ -47,6 +49,10 @@ File	Description
 	Exploratory Data Analysis notebook investigating KPI correlations, urban rankings, and financial sustainability.
 03_modeling_clustering.ipynb
 	Machine Learning notebook applying K-Means clustering (k=3), PCA projection, and linear regression.
+app.py
+	Interactive Streamlit & Plotly web dashboard featuring national filters and the Nairobi NRW Simulator.
+requirements.txt
+	Python dependencies for Streamlit Community Cloud deployment.
 master_wasreb_18.csv
 	Unified 94-utility master dataset combining general metrics and KPI benchmarks.
 master_wasreb_18_clustered.csv
@@ -55,13 +61,13 @@ master_wasreb_18_clustered.csv
 
 🛠️ Tools & Workflow
 
-• Language & Libraries: Python (pandas, pdfplumber, matplotlib, seaborn, scikit-learn)
-• Environment: VS Code, Jupyter Notebooks, Git/GitHub on Fedora Linux
-• Development Workflow: Built using AI-assisted pair programming for rapid PDF parsing diagnostics and pipeline verification.
+• Language & Libraries: Python (pandas, pdfplumber, matplotlib, seaborn, scikit-learn, streamlit, plotly)
+• Environment: VS Code, Jupyter Notebooks, Git/GitHub on Fedora Linux, Streamlit Community Cloud
+• Development Workflow: Built using AI-assisted pair programming for rapid PDF parsing diagnostics, modeling, and dashboard deployment.
 
 🚀 Roadmap
 
 • [x] Week 1: PDF table extraction, data cleaning, entity resolution, and master CSV generation (master_wasreb_18.csv).
 • [x] Week 2: Exploratory Data Analysis (EDA) and visual storytelling on Non-Revenue Water and financial sustainability.
 • [x] Week 3: Utility clustering and regression modeling to identify key drivers of O&M cost coverage.
-• Week 4: Interactive dashboard deployment.
+• [x] Week 4: Interactive Streamlit dashboard deployment (Live App).
